@@ -1,0 +1,195 @@
+/* Стиль схожий на демонстраційну програму з бітовими операціями */
+:root {
+  --bg: #1a1d2e;
+  --panel-bg: #252a3d;
+  --panel-border: #3a4060;
+  --text: #e8eaed;
+  --text-muted: #9aa0a6;
+  --accent: #5b8def;
+  --accent-hover: #7ba3f5;
+  --input-bg: #2d3348;
+  --input-border: #3a4060;
+  --success: #5cb85c;
+  --error: #d9534f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.input-row label {
+  min-width: 180px;
+  font-size: 0.95rem;
+}
+
+input[type="number"] {
+  width: 100%;
+  max-width: 120px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.95rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn {
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.display-block {
+  margin-top: 1rem;
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.display-block p {
+  margin: 0.25rem 0;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color 0.15s;
+}
+
+.option:hover {
+  border-color: var(--panel-border);
+}
+
+.option input:checked + span {
+  font-weight: 500;
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.option input {
+  accent-color: var(--accent);
+}
+
+.result-section .display-block {
+  margin-bottom: 1rem;
+}
+
+.result-desc {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.verification {
+  padding: 0.9rem;
+  background: var(--input-bg);
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+}
+
+.verification.hidden {
+  display: none;
+}
+
+.verification h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.verification p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.verification .match {
+  color: var(--success);
+}
+
+.verification .mismatch {
+  color: var(--error);
+}
